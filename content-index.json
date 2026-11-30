@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-11-28T17:40:51.649Z",
+  "generatedAt": "2026-11-30T10:26:37.149Z",
   "assets": [
     {
       "id": "en:after-promotion-pressure-leadership-transition",
@@ -171,9 +171,9 @@
       "title": "Coaching, Mentoring or Consulting: What Do You Actually Need?",
       "description": "Coaching, mentoring and consulting answer different needs. A senior HR leader and executive coach explains when each form of help fits.",
       "inBrief": "Coaching supports reflection and ownership of a decision. Mentoring shares experience. Consulting provides specialist analysis and recommendations. Start with the problem and the support you need, rather than the service label.",
-      "updatedAt": "2026-10-11",
+      "updatedAt": "2026-11-30",
       "category": "Coaching & Leadership",
-      "format": "Practice essay",
+      "format": "Deep Dive",
       "evidence": "HR leadership and coaching practice + authored role-boundary reflections",
       "sourceNote": "This article draws on my experience in HR leadership and professional coaching. Its purpose is to clarify what different forms of support can offer, rather than prescribe one answer for everyone.",
       "topics": [
@@ -254,7 +254,7 @@
       "title": "How to Choose the Right Executive Coach",
       "description": "Seven things worth checking before you start working together",
       "inBrief": "Choose an executive coach by checking recognized credentials, fit, confidentiality, professional boundaries and whether the conversation helps you think more clearly while keeping ownership of your decisions.",
-      "updatedAt": "2026-10-12",
+      "updatedAt": "2026-11-30",
       "category": "Coaching & Leadership",
       "format": "Deep Dive",
       "evidence": "Practice + ICF guidance",
@@ -470,9 +470,9 @@
       "title": "What Is Coaching? What Actually Happens in a Coaching Session?",
       "description": "A plain-language guide to professional coaching: what a coach does, how a session works, and how coaching differs from mentoring, consulting and therapy.",
       "inBrief": "Coaching is a purposeful professional partnership in which you clarify a question that matters, examine assumptions and options, and decide what to do next. A coach supports the quality of your thinking and the process, rather than prescribing your choice or taking ownership of the decision.",
-      "updatedAt": "2026-10-29",
+      "updatedAt": "2026-11-30",
       "category": "Coaching & Leadership",
-      "format": "Practical guide",
+      "format": "Deep Dive",
       "evidence": "HR leadership and coaching practice + ICF definition and competencies",
       "sourceNote": "This guide draws on my published reflections on session reviews, client ownership and the coach's responsibility, as well as my HR leadership experience. The boundaries between coaching and consulting, the delegation example and the importance of organizational context are based on existing authored essays. The manager illustration is hypothetical and does not describe an identifiable client. ICF provides the professional framing, not proof of outcomes.",
       "topics": [
@@ -826,9 +826,9 @@
       "title": "کوچینگ چیست و چه فرقی با منتورینگ و مشاوره دارد؟",
       "description": "از تجربه مدیریت منابع انسانی و کوچینگ: چه زمانی به پاسخ تخصصی، تجربه یک منتور یا گفت‌وگویی برای روشن‌کردن انتخاب خودمان نیاز داریم؟",
       "inBrief": "کوچینگ به روشن‌شدن فکر، انتخاب و مسئولیت مراجع کمک می‌کند. منتورینگ تجربه یک فرد باتجربه‌تر را در اختیار ما می‌گذارد و مشاوره تحلیل و راهکار تخصصی ارائه می‌دهد. انتخاب درست از شناخت نیاز شروع می‌شود، نه اسم خدمت.",
-      "updatedAt": "2026-10-11",
+      "updatedAt": "2026-11-30",
       "category": "کوچینگ و رهبری",
-      "format": "مقاله کاربردی",
+      "format": "مقاله عمیق",
       "evidence": "تجربه رهبری منابع انسانی و کوچینگ + یادداشت‌های حرفه‌ای درباره مرز نقش‌ها",
       "sourceNote": "این نوشته بر پایه تجربه‌های من در مدیریت منابع انسانی و کوچینگ شکل گرفته است. هدفم روشن‌کردن تفاوت نقش‌ها و کمک به انتخاب نوع حمایت مناسب است، نه ارائه یک نسخه واحد برای همه.",
       "topics": [
@@ -911,7 +911,7 @@
       "title": "چطور کوچ اجرایی انتخاب کنیم؟ ۷ معیار برای مدیران",
       "description": "برای انتخاب کوچ اجرایی، اعتبار حرفه‌ای، تناسب با مسئله، محرمانگی، مرز کوچینگ و مشاوره و کیفیت خود گفت‌وگو را بررسی کنید.",
       "inBrief": "برای انتخاب کوچ اجرایی، هفت معیار را کنار هم بررسی کنید: اعتبارنامه قابل راستی‌آزمایی، تناسب با مسئله رهبری، محرمانگی، مالکیت تصمیم، شناخت زمینه سازمانی، مرز کوچینگ و مشاوره و کیفیت گفت‌وگوی آشنایی. هیچ مدرک یا عنوانی به‌تنهایی تناسب را تضمین نمی‌کند.",
-      "updatedAt": "2026-11-28",
+      "updatedAt": "2026-11-30",
       "category": "کوچینگ و رهبری",
       "format": "مقاله عمیق",
       "evidence": "تجربه حرفه‌ای + راهنمای ICF",
@@ -1131,9 +1131,9 @@
       "title": "کوچینگ چیست؟ در جلسه کوچینگ چه اتفاقی می‌افتد؟",
       "description": "کوچینگ به زبان ساده چیست، کوچ چه می‌کند و یک جلسه چگونه پیش می‌رود؟ با یک مثال مدیریتی، تفاوت کوچینگ با مشاوره و منتورینگ و راه شروع آشنا شوید.",
       "inBrief": "کوچینگ یک گفت‌وگوی حرفه‌ای و هدفمند است که در آن کوچ به شما کمک می‌کند مسئله‌تان را روشن‌تر ببینید، فرض‌ها و انتخاب‌ها را بررسی کنید و برای اقدام تصمیم بگیرید؛ اما به‌جای شما نسخه نمی‌پیچد یا تصمیم نمی‌گیرد. هدف، مالکیت بیشتر شما بر انتخاب و عمل است.",
-      "updatedAt": "2026-10-29",
+      "updatedAt": "2026-11-30",
       "category": "کوچینگ و رهبری",
-      "format": "راهنمای کاربردی",
+      "format": "مقاله عمیق",
       "evidence": "تجربه رهبری منابع انسانی و کوچینگ + تعریف و شایستگی‌های ICF",
       "sourceNote": "این مقاله بر یادگیری‌های مستند من از بازبینی جلسات کوچینگ و تجربه رهبری منابع انسانی تکیه دارد. تمایز میان مالکیت مراجع و مسئولیت کوچ در مقاله «مراجع صاحب مسیر است، کوچ نگهبان فرایند» و مرز کوچینگ و مشاوره در مقاله مقایسه نقش‌ها پیش‌تر منتشر شده است. توضیح تفویض اختیار و توجه به سهم سیستم نیز به نوشته‌های منتشرشده من برمی‌گردد. مثال مدیریتی این متن فرضی است، نه روایت یک مراجع. تعریف ICF برای روشن‌کردن چارچوب حرفه‌ای به کار رفته، نه برای ادعای اثربخشی.",
       "topics": [
