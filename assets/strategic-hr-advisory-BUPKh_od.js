@@ -1,1 +1,0 @@
-import{t as e}from"./jsx-runtime-B-hcVAMW.js";import{bn as t,vn as n}from"./index-D8uQF5eU.js";import{t as r}from"./ServiceLanding-Ds3Wv2Ja.js";var i=e(),a=()=>(0,i.jsx)(r,{copy:n,language:`fa`,layout:e=>(0,i.jsx)(t,{children:e})});export{a as component};
