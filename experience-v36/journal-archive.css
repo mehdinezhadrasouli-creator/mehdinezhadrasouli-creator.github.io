@@ -1,0 +1,115 @@
+/* Keep the interactive archive's workspace and motion controls in the journal palette. */
+.ex-home.full-experience-archive {
+  --ink: var(--journal-ink);
+  --ink2: var(--journal-dark);
+  --bone: var(--journal-paper);
+  --cream: var(--journal-surface);
+  --paper: var(--journal-wash);
+  --line: var(--journal-rule);
+}
+
+.full-experience-archive .wrap {
+  width: var(--journal-width);
+  max-width: none;
+}
+
+.full-experience-archive .header,
+.full-experience-archive .hero {
+  background: var(--journal-paper);
+  color: var(--journal-ink);
+  border-block-end: 1px solid var(--journal-rule);
+}
+
+.full-experience-archive .hero::before,
+.full-experience-archive .hero-track,
+.full-experience-archive .hero-grain {
+  display: none;
+}
+
+.full-experience-archive .hero h1 em,
+.full-experience-archive .hero .eyebrow,
+.full-experience-archive .hero-footer-marker,
+.full-experience-archive .sparkle {
+  color: var(--journal-olive);
+}
+
+.full-experience-archive .hero .eyebrow-line {
+  background: var(--journal-olive);
+}
+
+.full-experience-archive .hero-footer {
+  border-color: var(--journal-rule);
+}
+
+.full-experience-archive :is(.hero-lead, .hero-insights, .hero-footer, .discovery-assurance) {
+  color: var(--journal-muted);
+}
+
+.full-experience-archive .hero .button-secondary,
+.full-experience-archive .nav-links a,
+.full-experience-archive .identity-text small,
+.full-experience-archive :is(.language, .small-control, .mobile-nav-trigger) {
+  color: var(--journal-olive);
+  border-color: var(--journal-rule);
+}
+
+.full-experience-archive :is(.nav-book, .hero .button-main) {
+  color: var(--journal-on-dark);
+  background: var(--journal-action);
+  border-color: var(--journal-action);
+}
+
+.full-experience-archive .nav-links a:hover,
+.full-experience-archive .footer-inner a:hover {
+  color: var(--journal-olive);
+  text-decoration: underline;
+}
+
+.full-experience-archive .footer {
+  color: var(--journal-muted);
+  background: var(--journal-wash);
+}
+
+.full-experience-archive .footer-inner b {
+  color: var(--journal-ink);
+}
+
+.full-experience-archive :is(a, button, summary):focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}
+
+.full-experience-archive .hero h1 .text-cream {
+  color: var(--journal-ink);
+}
+
+.full-experience-archive .hero h1 .title-point,
+.full-experience-archive .sigil,
+.full-experience-archive .sigil span {
+  color: var(--journal-olive);
+}
+
+.full-experience-archive .sigil {
+  border-color: var(--journal-rule);
+}
+
+.full-experience-archive .hero .hero-problems span {
+  color: var(--journal-olive);
+  background: var(--journal-surface);
+  border-color: var(--journal-rule);
+}
+
+.full-experience-archive .button-arrow {
+  display: inline-block;
+  flex: none;
+  width: 0.55rem;
+  height: 0.55rem;
+  border-block-start: 1px solid currentColor;
+  border-inline-end: 1px solid currentColor;
+  font-size: 0;
+  transform: rotate(45deg);
+}
+
+.full-experience-archive[dir="rtl"] .button-arrow {
+  transform: rotate(-45deg);
+}
