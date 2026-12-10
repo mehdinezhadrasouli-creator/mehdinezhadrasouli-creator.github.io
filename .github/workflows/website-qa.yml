@@ -1,0 +1,115 @@
+name: Human Stack browser QA
+on:
+  push:
+    branches:
+      - qa/human-stack-browser-check
+  workflow_dispatch:
+  schedule:
+    - cron: '30 5 * * 0'
+  deployment_status:
+permissions:
+  contents: read
+concurrency:
+  group: human-stack-browser-qa
+  cancel-in-progress: false
+jobs:
+  browser-check:
+    if: github.event_name != 'deployment_status' || (github.event.deployment_status.state == 'success' && github.event.deployment.environment == 'github-pages')
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install pinned browser test dependencies
+        run: |
+          mkdir -p "$RUNNER_TEMP/qa"
+          cd "$RUNNER_TEMP/qa"
+          npm install --no-audit --no-fund --save-exact playwright@1.56.1
+          npx playwright install --with-deps chromium
+      - name: Run isolated public website checks
+        shell: bash
+        run: |
+          cd "$RUNNER_TEMP/qa"
+          cat > check.cjs <<'EOF'
+          const { chromium } = require('playwright');
+          const assert = require('node:assert/strict');
+          const origin = 'https://mehdinejadrasouli.com';
+          const results = [];
+          const failures = [];
+          const games = ['difficult-conversation-simulator','new-manager-simulator','delegation-challenge'];
+          const tools = ['leadership-transition-readiness','delegation-over-responsibility','people-or-system','organizational-coaching-readiness','leadership-coaching-transfer-pulse-2026','big-five','life-wheel','five-drivers','hogan-assessment','cliftonstrengths'];
+          async function check(name, fn) {
+            try { await fn(); results.push({name,status:'PASS'}); console.log('PASS',name); }
+            catch(e) { failures.push(name); results.push({name,status:'FAIL',reason:String(e)}); console.error('FAIL',name,String(e)); }
+          }
+          async function main() {
+            const browser = await chromium.launch();
+            try {
+              for (const [device,viewport] of [['desktop',{width:1440,height:900}],['mobile',{width:390,height:844}]]) {
+                const context = await browser.newContext({viewport, isMobile:device==='mobile',hasTouch:device==='mobile'});
+                // Prevent synthetic analytics and external requests; never submit a form.
+                await context.route('**/*', route => {
+                  const request=route.request(), url=new URL(request.url());
+                  if(url.origin!==origin || !['GET','HEAD'].includes(request.method())) return route.abort();
+                  return route.continue();
+                });
+                for (const lang of ['en','fa']) {
+                  const page=await context.newPage();
+                  page.setDefaultTimeout(12000);
+                  let errors=[];
+                  page.on('pageerror', e=>errors.push(String(e)));
+                  page.on('response', r=>{if(r.url().startsWith(origin+'/assets/') && r.status()>=400) errors.push('Asset HTTP '+r.status()+' '+r.url());});
+                  page.on('dialog', d=>d.accept());
+                  async function visit(path) {
+                    errors=[];
+                    const response=await page.goto(origin+path,{waitUntil:'domcontentloaded'});
+                    assert.ok(response && response.ok(),'Page HTTP failure: '+path);
+                    await page.locator('h1').first().waitFor({state:'visible'});
+                    assert.equal(await page.locator('html').getAttribute('lang'),lang);
+                  }
+                  for(const slug of tools) {
+                    await check(device+'/'+lang+'/assessment smoke/'+slug,async()=>{
+                      await visit('/'+lang+'/tools/'+slug+'/');
+                      await page.waitForTimeout(500);
+                      assert.deepEqual(errors,[]);
+                    });
+                  }
+                  for(const slug of games) {
+                    await check(device+'/'+lang+'/game start/'+slug,async()=>{
+                      await visit('/'+lang+'/games/'+slug+'/');
+                      const start=slug===games[0]?(lang==='fa'?'شروع شبیه‌سازی':'Start the simulation'):(lang==='fa'?'شروع بازی':'Start game');
+                      await page.getByRole('button',{name:start,exact:true}).click();
+                      await page.locator('button[data-choice]').first().waitFor({state:'visible'});
+                      assert.deepEqual(errors,[]);
+                    });
+                  }
+                  await check(device+'/'+lang+'/DCS full path',async()=>{
+                    await visit('/'+lang+'/games/difficult-conversation-simulator/');
+                    await page.getByRole('button',{name:lang==='fa'?'شروع شبیه‌سازی':'Start the simulation',exact:true}).click();
+                    await page.locator('button[data-choice="meet-sara"]').click();
+                    await page.locator('button[data-choice="sara-ask"]').click();
+                    await page.getByRole('button',{name:lang==='fa'?'بازگشت به میز کار':'Back to your desk',exact:true}).click();
+                    await page.getByRole('button',{name:lang==='fa'?'پایان روز و مشاهده بازخورد این مسیر':'End the day and review this path',exact:true}).click();
+                    await page.getByTestId('conversation-score').waitFor({state:'visible'});
+                    assert.ok((await page.getByTestId('conversation-score').innerText()).length>20);
+                    assert.ok(await page.locator('a[href*="executive-coaching"]').count()>0,'Missing coaching link');
+                    const events=await page.evaluate(()=>Array.from(window.dataLayer||[]).filter(x=>x[0]==='event').map(x=>({name:x[1],tool:x[2]?.tool,language:x[2]?.language})));
+                    for(const name of ['tool_start','tool_complete','tool_result']) {
+                      assert.equal(events.filter(x=>x.name===name&&x.tool==='difficult-conversation-simulator'&&x.language===lang).length,1,'Missing or duplicate '+name);
+                    }
+                    assert.deepEqual(errors,[]);
+                    console.log('Application event queue checked; external GA4 ingestion intentionally NOT tested.');
+                  });
+                  await page.close();
+                }
+                await context.close();
+              }
+            } finally { await browser.close(); }
+          }
+          main().catch(e=>{failures.push('runner');console.error(e)}).finally(()=>{
+            console.log(JSON.stringify({origin,scope:'public route smoke, game starts, DCS one path; not exhaustive; analytics delivery blocked',results},null,2));
+            if(failures.length) process.exitCode=1;
+          });
+          EOF
+          node check.cjs
