@@ -1,0 +1,171 @@
+name: Human Stack Website QA
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '0 4 * * 1'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: human-stack-website-qa
+  cancel-in-progress: true
+jobs:
+  browser-qa:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install isolated Playwright
+        run: |
+          mkdir -p "$RUNNER_TEMP/hsqa" "$RUNNER_TEMP/hsqa-report"
+          cd "$RUNNER_TEMP/hsqa"
+          npm install --no-audit --no-fund playwright@1.56.1
+          npx playwright install --with-deps chromium
+      - name: Test production without sending analytics or submitting forms
+        env:
+          QA_REPORT_DIR: ${{ runner.temp }}/hsqa-report
+        run: |
+          cd "$RUNNER_TEMP/hsqa"
+          cat > qa.mjs <<'HSQA'
+          import { chromium } from 'playwright';
+          import fs from 'node:fs/promises';
+          const base='https://mehdinejadrasouli.com';
+          const report=process.env.QA_REPORT_DIR;
+          await fs.mkdir(report,{recursive:true});
+          const rows=[];
+          const assert=(ok,msg)=>{if(!ok)throw Error(msg)};
+          const browser=await chromium.launch({headless:true});
+          const langs=['en','fa'];
+          const games=['difficult-conversation-simulator','new-manager-simulator','delegation-challenge'];
+          const tools=['leadership-transition-readiness','delegation-over-responsibility','people-or-system','organizational-coaching-readiness','life-wheel','five-drivers','big-five','leadership-coaching-transfer-pulse-2026','hogan-assessment','cliftonstrengths'];
+          const expected=JSON.parse(await fs.readFile(process.env.GITHUB_WORKSPACE+'/build-info.json','utf8')).sourceCommit;
+          async function version(){
+            for(let i=0;i<18;i++){
+              try {const response=await fetch(base+'/build-info.json?qa='+Date.now(),{cache:'no-store',signal:AbortSignal.timeout(10000)});const info=await response.json();if(response.ok&&info.sourceCommit===expected)return info.sourceCommit;}catch{}
+              await new Promise(r=>setTimeout(r,10000));
+            }
+            throw Error('Production sourceCommit did not match repository build-info: '+expected);
+          }
+          const isOwn=url=>new URL(url).hostname==='mehdinejadrasouli.com'||new URL(url).hostname==='www.mehdinejadrasouli.com';
+          const eventNames=async p=>p.evaluate(()=>Array.from(window.dataLayer||[]).filter(x=>x&&x[0]==='event').map(x=>String(x[1])));
+          async function caseRun(name,path,viewport,exercise){
+            const ctx=await browser.newContext({viewport,serviceWorkers:'block'});
+            const p=await ctx.newPage();
+            const errors=[],bad=[];
+            // Synthetic visits: block third parties, analytics endpoints and all network writes.
+            await ctx.route('**/*',async r=>{
+              const req=r.request(),url=req.url();
+              if(!/^https?:/.test(url))return r.continue();
+              if(!isOwn(url)||!['GET','HEAD'].includes(req.method())||/\/(?:collect|analytics|telemetry|api)(?:\/|\?|$)/i.test(new URL(url).pathname))return r.abort();
+              return r.continue();
+            });
+            p.on('pageerror',e=>errors.push(String(e.message)));
+            p.on('response',r=>{if(isOwn(r.url())&&r.status()>=400&&['document','script','stylesheet'].includes(r.request().resourceType()))bad.push(r.status()+' '+r.url());});
+            p.on('dialog',d=>d.accept());
+            let details={};
+            try{
+              const response=await p.goto(base+path,{waitUntil:'domcontentloaded',timeout:45000});
+              assert(response&&response.ok(),'HTTP '+response?.status());
+              await p.locator('main').first().waitFor({state:'visible',timeout:15000});
+              assert(await p.locator('h1').first().isVisible(),'Missing visible H1');
+              assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+5),'Horizontal document overflow');
+              if(exercise)details=await exercise(p);
+              assert(!errors.length,'JavaScript: '+errors.join('; '));
+              assert(!bad.length,'HTTP resource failures: '+bad.join('; '));
+              rows.push({name,path,viewport,status:'PASS',...details});
+            }catch(e){
+              rows.push({name,path,viewport,status:'FAIL',error:String(e.message),errors,bad});
+              await p.screenshot({path:report+'/'+name+'.png',fullPage:false}).catch(()=>{});
+            }finally{await ctx.close();}
+          }
+          async function game(p,lang,slug){
+            const fa=lang==='fa',dcs=slug===games[0];
+            const start=p.getByRole('button',{name:dcs?(fa?'شروع شبیه‌سازی':'Start the simulation'):(fa?'شروع بازی':'Start game'),exact:true});
+            await start.click({timeout:20000});
+            if(dcs){
+              const board=p.getByTestId('conversation-workspace');
+              await board.waitFor({state:'visible'});
+              const choice=board.locator('button[data-choice="review-history"]');
+              await choice.click();
+              await board.getByRole('heading',{name:fa?'پیامد تصمیم':'Decision consequence',exact:true}).waitFor();
+              await board.getByRole('button',{name:fa?'بازگشت به میز کار':'Back to your desk',exact:true}).click();
+              // Mobile has a collapsible workspace; desktop has an inner scrolling panel.
+              const toggle=board.getByRole('button',{name:fa?'پیام‌ها، تقویم و پرونده':'Inbox, calendar and project',exact:true});
+              if(await toggle.isVisible())await toggle.click();
+              const tabs=board.locator('#conversation-desk-panels button[aria-pressed]');
+              assert(await tabs.count()===4,'Missing workspace sections');
+              await tabs.nth(1).click();
+              assert(await tabs.nth(1).getAttribute('aria-pressed')==='true','Calendar did not activate');
+              await tabs.nth(2).click();
+              assert(await tabs.nth(2).getAttribute('aria-pressed')==='true','Project did not activate');
+              if(await toggle.isVisible())await toggle.click();
+              await board.getByRole('button',{name:fa?'پایان روز و مشاهده بازخورد این مسیر':'End the day and review this path',exact:true}).click();
+            }else{
+              const finish=p.getByRole('button',{name:slug===games[1]?(fa?'این صبح را تمام کنید':'Finish this morning'):(fa?'این تمرین را تمام کنید':'Finish this run'),exact:true});
+              // Verify a choice if the deployed DOM exposes its stable selector; otherwise report finish-only.
+              const choice=p.locator('button[data-choice]:visible').first();
+              if(await choice.count())await choice.click();
+              await finish.click({timeout:15000});
+            }
+            const score=p.getByTestId(dcs?'conversation-score':slug===games[1]?'manager-score':'delegation-score');
+            await score.waitFor({state:'visible',timeout:15000});
+            const scoreText=await score.innerText();
+            assert(/(?:out of 10|از ۱۰|از 10)/.test(scoreText),'Missing score scale');
+            const booking=p.locator('a[href*="calendly.com"],a[href*="calendar.app.google"]').filter({visible:true});
+            const visibleBooking=await booking.count();
+            assert(visibleBooking>0,'Missing visible booking CTA on result');
+            const events=await eventNames(p);
+            const required=['tool_start','tool_complete','tool_result'];
+            return {coverage:dcs?'start, decision, consequence, desk, workspace tabs, finish, score, visible booking link':'start, finish, score, visible booking link; decision if stable selector available',score:scoreText.slice(0,100),bookingLinks:visibleBooking,analyticsQueueObserved:[...new Set(events)],analyticsMissing:required.filter(e=>!events.includes(e)),analyticsDelivery:'blocked intentionally; queue observation only'};
+          }
+          try{
+            const verified=await version();
+            const desktop={width:1440,height:900},mobile={width:390,height:844};
+            for(const lang of langs){
+              for(const viewport of [desktop,mobile]){
+                const mode=viewport.width===390?'mobile':'desktop';
+                for(const slug of games)await caseRun(lang+'-'+mode+'-'+slug,'/'+lang+'/games/'+slug+'/',viewport,p=>game(p,lang,slug));
+                for(const slug of tools)await caseRun(lang+'-'+mode+'-'+slug,'/'+lang+'/tools/'+slug+'/',viewport,async p=>{
+                  // Assessment start + first answer only; never submit research or contact forms.
+                  if(['leadership-transition-readiness','delegation-over-responsibility','people-or-system'].includes(slug)){
+                    await p.getByRole('button',{name:lang==='fa'?'شروع بررسی':'Begin the check',exact:true}).click();
+                    const radio=p.locator('main input[type=radio]').first();
+                    await radio.waitFor({state:'attached'});
+                    await radio.locator('xpath=..').click();
+                    assert(await radio.isChecked(),'First answer did not register');
+                    return {coverage:'page, start, first answer'};
+                  }
+                  return {coverage:'page load, H1, horizontal overflow, JS and resource errors; no submission'};
+                });
+              }
+              for(const path of ['/'+lang+'/games/','/'+lang+'/tools/',lang==='fa'?'/fa/start/':'/start/',lang==='fa'?'/fa/executive-coaching/':'/executive-coaching/']){
+                await caseRun(lang+'-route-'+path.replace(/[^a-z-]+/g,'-'),path,desktop,async p=>({coverage:'page smoke; no contact or booking submission'}));
+              }
+            }
+            console.log('Verified production sourceCommit: '+verified);
+          }catch(e){rows.push({name:'production-version',status:'FAIL',error:String(e.message)});}
+          finally{
+            await browser.close();
+            await fs.writeFile(report+'/report.json',JSON.stringify({expected,generatedAt:new Date().toISOString(),rows},null,2));
+            for(const row of rows)console.log(JSON.stringify(row));
+            const failures=rows.filter(r=>r.status==='FAIL');
+            const summary='## Human Stack Website QA\n\nCommit: '+expected+'\n\nPASS '+(rows.length-failures.length)+' / FAIL '+failures.length+'\n\nGA4/Clarity transmission intentionally blocked; real ingestion not verified. Other assessments are smoke coverage only unless otherwise indicated.\n\n'+failures.map(r=>'- '+r.name+': '+r.error).join('\n')+'\n';
+            if(process.env.GITHUB_STEP_SUMMARY)await fs.appendFile(process.env.GITHUB_STEP_SUMMARY,summary);
+            if(failures.length)process.exitCode=1;
+          }
+          HSQA
+          node qa.mjs
+      - name: Publish QA report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: human-stack-qa-report
+          path: ${{ runner.temp }}/hsqa-report
+          retention-days: 14
+          if-no-files-found: warn
