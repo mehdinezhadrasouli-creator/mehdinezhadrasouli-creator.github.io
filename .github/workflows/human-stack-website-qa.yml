@@ -74,7 +74,8 @@ jobs:
               assert(response&&response.ok(),'HTTP '+response?.status());
               await p.locator('main').first().waitFor({state:'visible',timeout:15000});
               assert(await p.locator('h1').first().isVisible(),'Missing visible H1');
-              assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+5),'Horizontal document overflow');
+              const layout=await p.evaluate(()=>({width:innerWidth,scrollWidth:document.documentElement.scrollWidth,offenders:[...document.querySelectorAll('body *')].filter(el=>{const r=el.getBoundingClientRect();return r.width>0&&(r.right>innerWidth+5||r.left< -5)&&getComputedStyle(el).position!=='fixed';}).slice(0,12).map(el=>({tag:el.tagName,classes:String(el.className).slice(0,180),left:Math.round(el.getBoundingClientRect().left),right:Math.round(el.getBoundingClientRect().right)}))}));
+              assert(layout.scrollWidth<=layout.width+5,'Horizontal document overflow: '+JSON.stringify(layout));
               if(exercise)details=await exercise(p);
               assert(!errors.length,'JavaScript: '+errors.join('; '));
               assert(!bad.length,'HTTP resource failures: '+bad.join('; '));
@@ -107,10 +108,13 @@ jobs:
               if(await toggle.isVisible())await toggle.click();
               await board.getByRole('button',{name:fa?'پایان روز و مشاهده بازخورد این مسیر':'End the day and review this path',exact:true}).click();
             }else{
-              const finish=p.getByRole('button',{name:slug===games[1]?(fa?'این صبح را تمام کنید':'Finish this morning'):(fa?'این تمرین را تمام کنید':'Finish this run'),exact:true});
-              // Verify a choice if the deployed DOM exposes its stable selector; otherwise report finish-only.
-              const choice=p.locator('button[data-choice]:visible').first();
-              if(await choice.count())await choice.click();
+              const board=p.getByTestId('game-cinematic-workspace');
+              await board.waitFor({state:'visible'});
+              const choice=board.locator('button[data-choice]:visible').first();
+              await choice.click({timeout:15000});
+              const finish=board.locator('button[data-choice="finish"]');
+              await finish.waitFor({state:'attached',timeout:15000});
+              if(!await finish.isVisible())await board.locator('details:has(button[data-choice="finish"]) > summary').click({timeout:15000});
               await finish.click({timeout:15000});
             }
             const score=p.getByTestId(dcs?'conversation-score':slug===games[1]?'manager-score':'delegation-score');
@@ -122,7 +126,7 @@ jobs:
             assert(visibleBooking>0,'Missing visible booking CTA on result');
             const events=await eventNames(p);
             const required=['tool_start','tool_complete','tool_result'];
-            return {coverage:dcs?'start, decision, consequence, desk, workspace tabs, finish, score, visible booking link':'start, finish, score, visible booking link; decision if stable selector available',score:scoreText.slice(0,100),bookingLinks:visibleBooking,analyticsQueueObserved:[...new Set(events)],analyticsMissing:required.filter(e=>!events.includes(e)),analyticsDelivery:'blocked intentionally; queue observation only'};
+            return {coverage:dcs?'start, decision, consequence, desk, workspace tabs, finish, score, visible booking link':'start, decision, finish, score, visible booking link',score:scoreText.slice(0,100),bookingLinks:visibleBooking,analyticsQueueObserved:[...new Set(events)],analyticsMissing:required.filter(e=>!events.includes(e)),analyticsDelivery:'blocked intentionally; queue observation only'};
           }
           try{
             const verified=await version();
@@ -134,9 +138,12 @@ jobs:
                 for(const slug of tools)await caseRun(lang+'-'+mode+'-'+slug,'/'+lang+'/tools/'+slug+'/',viewport,async p=>{
                   // Assessment start + first answer only; never submit research or contact forms.
                   if(['leadership-transition-readiness','delegation-over-responsibility','people-or-system'].includes(slug)){
-                    await p.getByRole('button',{name:lang==='fa'?'شروع بررسی':'Begin the check',exact:true}).click();
+                    await p.waitForFunction(()=>!window.$_TSR||window.$_TSR.hydrated===true,undefined,{timeout:20000});
+                    const start=p.getByRole('button',{name:lang==='fa'?'شروع بررسی':'Begin the check',exact:true});
                     const radio=p.locator('main input[type=radio]').first();
-                    await radio.waitFor({state:'attached'});
+                    await start.click({timeout:15000});
+                    try{await radio.waitFor({state:'attached',timeout:5000});}
+                    catch(e){if(!await start.isVisible())throw e;await start.click({timeout:10000});await radio.waitFor({state:'attached',timeout:15000});}
                     await radio.locator('xpath=..').click();
                     assert(await radio.isChecked(),'First answer did not register');
                     return {coverage:'page, start, first answer'};
