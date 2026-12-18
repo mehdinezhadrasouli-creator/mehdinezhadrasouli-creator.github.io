@@ -1,0 +1,9 @@
+# SEO & GEO | 2026-12-18
+- Guides 00–07 read. Shared chat returned a placeholder. Scope from written instructions and guides.
+- Snapshot 191bef2, production base 47e0344, build-info.json and git log: deployment 4fd15b8 from mehdi-nejadrasouli-executive-presence@653f2ef. Source main matches. Vite → scripts/stage-sites-build.mjs → .output/public → dist/client. Source branch created with same name. Avoid editing generated pages. Rebuilds can replace deployment-side reports, retain PR commit links.
+- Live sitemap matched repository byte for byte. Static and HTTP inventory started. No changes to main, infrastructure or tracking.
+
+## Inventory & fixes
+- 100/100 production GET 200, no final URL mismatch. All live canonical, H1 counts and titles matched. HTTP from proxy with TLS verification disabled due to sandbox CA, not an Iran test. See live.csv.
+- before.csv: 100 unique titles/descriptions, reciprocal canonical language sets, no orphans or missing direct local references. P2: 6 duplicate Person IDs (home, about, media ×2); 20 unsized logos; 30 Persian pages with English suffix. Eight decorative images on experience pages have visible adjacent names and aria-hidden. P2: 6 llms.txt links hit legacy noindex redirect files.
+- Source PR #431 (private source, same branch). 9256c43: public/llms.txt, src/lib/seo.ts, src/routes/__root.tsx, both media routes, HomepageTrust.tsx. Preserved localized route descriptions, PCC, LinkedIn and citations. Named 8 media links via article titles for screen readers. 40cd4ef: fixed two Prettier errors and extended scripts/seo/validate-seo.mjs. Run 50372378314 passed build, SEO (110 HTML, 100 indexable), discovery regression, lint, game/assessment checks, link graph and preflight. Built data in after.csv. Browser CI pending (26bad44). No production deployment.
