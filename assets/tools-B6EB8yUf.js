@@ -1,1 +1,0 @@
-import{t as e}from"./jsx-runtime-B-hcVAMW.js";import{kn as t}from"./index-1vqse2Bs.js";import{t as n}from"./ToolsHubExperience-BU1pZaSS.js";var r=e();function i(){return(0,r.jsx)(t,{children:(0,r.jsx)(n,{language:`en`})})}export{i as component};
