@@ -1,1 +1,0 @@
-import{t as e}from"./jsx-runtime-B-hcVAMW.js";import{t}from"./DelegationOverResponsibility-CW5x_K2D.js";var n=e();function r(){return(0,n.jsx)(t,{language:`en`})}export{r as component};
