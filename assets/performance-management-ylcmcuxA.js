@@ -1,0 +1,1 @@
+import{t as e}from"./jsx-runtime-B-hcVAMW.js";import{kn as t}from"./index-1vqse2Bs.js";import{t as n}from"./HandbookLearning-D5SYgVwM.js";var r=e();function i(){return(0,r.jsx)(t,{children:(0,r.jsx)(`div`,{"data-handbook-root":`en`,children:(0,r.jsx)(n,{language:`en`})})})}export{i as component};
