@@ -19,6 +19,18 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mehdinejadrasouli.com/thinking/" />
   </url>
   <url>
+    <loc>https://mehdinejadrasouli.com/handbooks/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mehdinejadrasouli.com/handbooks/" />
+    <xhtml:link rel="alternate" hreflang="fa" href="https://mehdinejadrasouli.com/fa/handbooks/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mehdinejadrasouli.com/handbooks/" />
+  </url>
+  <url>
+    <loc>https://mehdinejadrasouli.com/handbooks/performance-management/overview/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mehdinejadrasouli.com/handbooks/performance-management/overview/" />
+    <xhtml:link rel="alternate" hreflang="fa" href="https://mehdinejadrasouli.com/fa/handbooks/performance-management/overview/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mehdinejadrasouli.com/handbooks/performance-management/overview/" />
+  </url>
+  <url>
     <loc>https://mehdinejadrasouli.com/approach/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://mehdinejadrasouli.com/approach/" />
     <xhtml:link rel="alternate" hreflang="fa" href="https://mehdinejadrasouli.com/fa/approach/" />
@@ -173,6 +185,18 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://mehdinejadrasouli.com/thinking/" />
     <xhtml:link rel="alternate" hreflang="fa" href="https://mehdinejadrasouli.com/fa/thinking/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mehdinejadrasouli.com/thinking/" />
+  </url>
+  <url>
+    <loc>https://mehdinejadrasouli.com/fa/handbooks/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mehdinejadrasouli.com/handbooks/" />
+    <xhtml:link rel="alternate" hreflang="fa" href="https://mehdinejadrasouli.com/fa/handbooks/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mehdinejadrasouli.com/handbooks/" />
+  </url>
+  <url>
+    <loc>https://mehdinejadrasouli.com/fa/handbooks/performance-management/overview/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mehdinejadrasouli.com/handbooks/performance-management/overview/" />
+    <xhtml:link rel="alternate" hreflang="fa" href="https://mehdinejadrasouli.com/fa/handbooks/performance-management/overview/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mehdinejadrasouli.com/handbooks/performance-management/overview/" />
   </url>
   <url>
     <loc>https://mehdinejadrasouli.com/fa/approach/</loc>
