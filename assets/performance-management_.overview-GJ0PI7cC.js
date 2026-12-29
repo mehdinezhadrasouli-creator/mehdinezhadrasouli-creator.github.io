@@ -1,0 +1,1 @@
+import{t as e}from"./jsx-runtime-B-hcVAMW.js";import{kn as t}from"./index-Vz430Rnd.js";import{t as n}from"./HandbookOverview-DjrmdsHa.js";var r=e();function i(){return(0,r.jsx)(t,{children:(0,r.jsx)(n,{language:`en`})})}export{i as component};
