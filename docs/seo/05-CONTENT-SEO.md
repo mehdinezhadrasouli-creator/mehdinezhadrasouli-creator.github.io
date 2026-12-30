@@ -1,0 +1,2 @@
+# Content SEO
+Audit internal links and service/article topic alignment in both languages. Prioritize executive coaching, organizational coaching and strategic HR advisory. Use natural descriptive links; avoid mass rewriting or fabricated experience. If Search Console export available, prioritize high-impression queries at positions 11–20 and low CTR; otherwise label opportunities hypotheses, not observed rankings. Keep original articles, citations, voice and publication restrictions. Record proposed substantive copy changes for owner review.

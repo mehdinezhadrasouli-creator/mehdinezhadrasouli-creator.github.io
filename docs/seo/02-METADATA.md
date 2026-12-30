@@ -1,0 +1,2 @@
+# Metadata
+Use audit evidence to fix missing, inaccurate or duplicated titles/descriptions and canonical/hreflang errors. Keep existing successful titles unless evidence supports change. Ensure Persian copy natural and English copy accurate, page-specific OG/Twitter metadata and valid URLs. No meta keywords or keyword stuffing. Do not change slugs. Validate every sitemap page after changes.

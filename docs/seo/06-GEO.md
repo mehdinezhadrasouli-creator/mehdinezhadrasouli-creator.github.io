@@ -1,0 +1,2 @@
+# GEO
+Inspect llms.txt, robots, public bio, media hub, author links and source citations. Keep crawlable visible text, consistent identity, verifiable credentials and evidence-backed expertise. Do not treat llms.txt or schema as guaranteed AI ranking signals. Check existing crawler rules and do not loosen private or restricted paths. Design repeatable Persian/English AI discovery tests with date, prompt, engine, cited URL and result; distinguish observed results from hypotheses. Track discovery bookings and source attribution only with real data.

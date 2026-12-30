@@ -1,0 +1,2 @@
+# Performance
+Measure baseline HTML/CSS/JS/image sizes and external requests; use existing browser/Lighthouse if available. Check font loading, hero LCP, image dimensions and lazy loading below fold. Do not lazy-load LCP hero. Preserve local fonts, RTL, booking/forms and analytics; do not remove tracking or change CDN/DNS without separate approval. Prefer low-risk fixes and compare before/after. Iran access requires real regional testing; mark unverified if unavailable.
